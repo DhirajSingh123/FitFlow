@@ -12,6 +12,7 @@ public class UserSubscription {
     private int amountPaid;
     private int daysRemains;
     private Date subExpiryDate;
+    private boolean subscriptionAvailable;
 
     public String getName() {
         return name;
@@ -75,6 +76,14 @@ public class UserSubscription {
 
     public void setDaysRemains(int daysRemains) {
         this.daysRemains = daysRemains;
+    }
+
+    public boolean isSubscriptionAvailable() {
+        return subscriptionAvailable;
+    }
+
+    public void setSubscriptionAvailable(boolean subscriptionAvailable) {
+        this.subscriptionAvailable = subscriptionAvailable;
     }
 
     @Override

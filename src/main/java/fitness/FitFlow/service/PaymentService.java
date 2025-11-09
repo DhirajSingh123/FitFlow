@@ -7,11 +7,10 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import javax.xml.crypto.Data;
 
 
 @Service
-public class PaymnetService {
+public class PaymentService {
 
     @Autowired
     UserService userService;

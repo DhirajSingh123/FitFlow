@@ -50,15 +50,9 @@ public class UserService {
     }
 
     public ResponseEntity<BaseRestResponse<User>> getUserByPhoneNo(String phone) {
-
         Optional<User> result = userRepo.findByPhoneNo(phone);
-//        if(result.isEmpty()){
-//            return ResponseEntity.badRequest().body(new BaseRestResponse<>(Constents.FAILED, "User not found",200, null));
-//        }
-//
-//        return ResponseEntity.badRequest().body(new BaseRestResponse<>(Constents.SUCCESS, "User found",200, result.get()));
-
-        return result.map(user -> ResponseEntity.badRequest().body(new BaseRestResponse<>(Constents.SUCCESS, "User found", 200, user))).orElseGet(() -> ResponseEntity.badRequest().body(new BaseRestResponse<>(Constents.FAILED, "User not found", 200, null)));
+        return result.map(value -> ResponseEntity.badRequest().body(new BaseRestResponse<>(Constents.SUCCESS, "User found", 200, value))).orElseGet(() -> ResponseEntity.badRequest().body(new BaseRestResponse<>(Constents.FAILED, "User not found", 200, null)));
+//        return result.map(user -> ResponseEntity.badRequest().body(new BaseRestResponse<>(Constents.SUCCESS, "User found", 200, user))).orElseGet(() -> ResponseEntity.badRequest().body(new BaseRestResponse<>(Constents.FAILED, "User not found", 200, null)));
     }
 
     public String deleteUserById(String phoneNo) {

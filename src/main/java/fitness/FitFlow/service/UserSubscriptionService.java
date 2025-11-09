@@ -44,17 +44,25 @@ public class UserSubscriptionService {
 
     private UserSubscription prepareUserSubscription(User user, Subscription subscriptionDetail) {
 
-        UserSubscription userSubscription=new UserSubscription();
+        UserSubscription userSubscription = new UserSubscription();
+        int remainingDays = subscriptionOn(user.getJoiningDate(), user.getSubscriptionId());
+
         userSubscription.setName(user.getName());
         userSubscription.setSubscriptionPlan(subscriptionDetail.getSubscriptionPlan());
         userSubscription.setPhoneNo(user.getPhoneNo());
         userSubscription.setSubscriptionOffer(subscriptionDetail.getSubscriptionOffer());
         userSubscription.setGetSubscriptionDetails(subscriptionDetail.getSubscriptionDetails());
-        userSubscription.setSubExpiryDate(getSubscriptionExpiryDate(user.getJoiningDate(),user.getSubscriptionId()));
-        userSubscription.setDaysRemains(getExpiryDays(user.getJoiningDate(),user.getSubscriptionId()));
+        userSubscription.setSubExpiryDate(getSubscriptionExpiryDate(user.getJoiningDate(), user.getSubscriptionId()));
+        userSubscription.setDaysRemains(getExpiryDays(user.getJoiningDate(), user.getSubscriptionId()));
+        userSubscription.setSubscriptionAvailable(remainingDays > 0);
         userSubscription.setAmountPaid(user.getAmount());
         return userSubscription;
     }
+
+    public int subscriptionOn(Date joiningDate, int subscriptionId) {
+        return getExpiryDays(joiningDate, subscriptionId);
+    }
+
 
     public Date getSubscriptionExpiryDate(Date joingDate,int subscriptionId){
         Date currentDate = new Date();

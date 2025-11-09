@@ -1,6 +1,6 @@
 package fitness.FitFlow.fitFlowController;
 
-import fitness.FitFlow.service.PaymnetService;
+import fitness.FitFlow.service.PaymentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class PaymentDetails {
 
     @Autowired
-    PaymnetService paymentService;
+    PaymentService paymentService;
 
     @GetMapping("/totalAmount")
     public Integer
